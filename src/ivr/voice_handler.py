@@ -38,9 +38,9 @@ class VoiceHandler:
                 gather.say("Enter symbol digits followed by pound.")
                 response.append(gather)
             elif digit == '3':
-                gather = Gather(num_digits=1, action='/call/movers-menu', method='POST', timeout=5)
-                gather.say("For top gainers, press 1. For top losers, press 2. For most active, press 3.")
-                response.append(gather)
+                # Option 3 hands the caller to the market movers readout feed,
+                # which answers with its own TwiML and lets the caller replay it.
+                response.redirect(self.settings.market_feed_url, method='GET')
             elif digit == '4':
                 response.redirect('/call/market-recap')
             else:
