@@ -38,6 +38,12 @@ class Settings:
     # Alpha Vantage
     alphavantage_api_key = os.getenv('ALPHAVANTAGE_API_KEY')
 
+    # Market movers readout feed (returns TwiML)
+    market_feed_url = os.getenv(
+        'MARKET_FEED_URL',
+        'https://angelic-smart-voice-flow.base44.app/api/twilio/daily-movers',
+    )
+
     def __init__(self):
         """Validate required settings."""
         if not self.finnhub_api_key:
